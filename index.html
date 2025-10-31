@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnold Realty Solutions - We Buy Houses For Cash</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Video Preloader Styles */
+        #video-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #video-preloader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #preloader-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Desktop: 1920x1080 */
+        @media (min-width: 768px) {
+            #preloader-video {
+                max-width: 1920px;
+                max-height: 1080px;
+                object-fit: contain;
+            }
+        }
+
+        /* Mobile: Full screen */
+        @media (max-width: 767px) {
+            #preloader-video {
+                width: 100vw;
+                height: 100vh;
+                object-fit: cover;
+            }
+        }
+
+        .skip-intro {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1a5f7a;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 10001;
+        }
+
+        .skip-intro:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a5f7a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f4a261;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1a5f7a;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.8), rgba(26, 95, 122, 0.8)), url('images/cash_home_buying.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Lead Form */
+        .lead-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .lead-form h3 {
+            color: #1a5f7a;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #f4a261;
+        }
+
+        .btn-primary {
+            background: #f4a261;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #e76f51;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1a5f7a;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #1a5f7a;
+            margin-bottom: 1rem;
+        }
+
+        /* Process Section */
+        .process {
+            background: #1a5f7a;
+            color: white;
+        }
+
+        .process h2 {
+            color: white;
+        }
+
+        .process-image {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .process-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-step {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .process-step h3 {
+            color: #f4a261;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .process-step p {
+            line-height: 1.8;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #1a5f7a;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #1a5f7a, #2a9d8f);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a5f7a;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #f4a261;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f3d4f;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #f4a261;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #1a5f7a;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Preloader -->
+    <div id="video-preloader">
+        <video id="preloader-video" autoplay muted playsinline>
+            <source src="https://files.manuscdn.com/user_upload_by_module/session_file/109059845/chPyvucsKPRqIrZK.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button class="skip-intro" onclick="skipIntro()">Skip Intro</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">ARNOLD REALTY SOLUTIONS</a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>BUYING HOUSES FOR CASH IS WHAT WE DO</h1>
+        <p>Helping Revitalize The Community Is Why We Do It</p>
+        
+        <div class="lead-form">
+            <h3>Get Your Free Cash Offer Today!</h3>
+            <form id="leadForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="location" placeholder="City, State" required>
+                </div>
+                <button type="submit" class="btn-primary">Get Your Free Cash Offer Here</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Arnold Realty Solutions</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>We want to help you achieve your real estate dreams through home ownership, investing and direct lending. We will work with you to create a timeline and set of goals for selling your house for cash.</p>
+                    <p>We have over 15 years of construction and real estate experience and are setting the new standard for renovated homes. Integrity is the foundation of our work.</p>
+                    <p>We are a Christian-based business that holds our faith based principles in all that we do. Our mission is not just to buy houses, but to help revitalize communities and provide hope to homeowners facing difficult situations.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/community_revitalization.png" alt="Community Revitalization">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>How We Can Help You</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="images/cash_home_buying.png" alt="Cash Home Buying">
+                    <h3>Fast Cash Offers</h3>
+                    <p>Get a fair cash offer for your home within 24 hours. No waiting, no uncertainty.</p>
+                </div>
+                <div class="service-card">
+                    <img src="images/no_repairs_needed.png" alt="No Repairs Needed">
+                    <h3>Sell As-Is</h3>
+                    <p>No repairs, no cleaning, no staging. We buy your house exactly as it is.</p>
+                </div>
+                <div class="service-card">
+                    <img src="images/fast_closing.png" alt="Fast Closing">
+                    <h3>Quick Closing</h3>
+                    <p>Close on your timeline. We can close in as little as 7 days or on your schedule.</p>
+                </div>
+                <div class="service-card">
+                    <img src="images/avoid_foreclosure.png" alt="Avoid Foreclosure">
+                    <h3>Avoid Foreclosure</h3>
+                    <p>Stop foreclosure and protect your credit. We can help you find a solution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process">
+        <div class="container">
+            <h2>PROCESS = SIMPLE | RESULT = SUCCESS</h2>
+            
+            <div class="process-image">
+                <img src="images/simple_process.png" alt="Our Simple 4-Step Process">
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <h3>1. Initial Consultation</h3>
+                    <p>After you contact us when you want to sell your house fast, we'll ask questions to understand your situation. This is your opportunity to ask us questions too. We're always ready to answer all your questions and work with you to find the best solution.</p>
+                </div>
+                <div class="process-step">
+                    <h3>2. Analysis And Valuation</h3>
+                    <p>We'll research and gather details about your house to accurately determine its current market value. You don't have to do anything to your house to make us like it more. Our analysis helps us provide you with a fair CASH offer.</p>
+                </div>
+                <div class="process-step">
+                    <h3>3. Get Your Fair CASH Offer</h3>
+                    <p>After conducting a fair analysis, we'll make you a fair CASH offer. We'll give you time to evaluate the offer so you can decide whether it works for you. Our goal is to provide you with as much information as possible so you can make an informed decision.</p>
+                </div>
+                <div class="process-step">
+                    <h3>4. Closing</h3>
+                    <p>If you're comfortable with our offer, we'll make arrangements to pay you cash for your house! There are no hidden costs or fees. We work with a reputable title company to coordinate all your closing needs. Once the title is clear, we schedule the closing at your convenience and you get CASH!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Our Work</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/community_revitalization.png" alt="Revitalized Community">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/cash_home_buying.png" alt="Cash Home Buying">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/faith_integrity.png" alt="Faith and Integrity">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/customer_success.png" alt="Happy Customers">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <p>"If it wasn't for that first call I would likely have gotten foreclosed on and lost everything. I am very grateful and would recommend anyone looking to sell to call Jason first!"</p>
+                    <p class="testimonial-author">— Vincent Reyes</p>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Jason took care of everything! He gave us the freedom to move and pursue our dreams without having to endure a foreclosure."</p>
+                    <p class="testimonial-author">— Benjamin & Elissa Piotrowski</p>
+                </div>
+                <div class="testimonial-card">
+                    <p>"They took the time to navigate through the rubbish and locate several of the items I had requested. I don't know many people that would do that better yet that would do that for a stranger."</p>
+                    <p class="testimonial-author">— Terri Purcell</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta">
+        <div class="container">
+            <h2>Ready To Sell Your House For Cash?</h2>
+            <p>Get your free, no-obligation cash offer today!</p>
+            <div class="cta-buttons">
+                <a href="tel:+1234567890" class="btn-secondary">Call Us Now</a>
+                <a href="#home" class="btn-secondary">Get Your Cash Offer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>&copy; 2025 Arnold Realty Solutions. All rights reserved.</p>
+            <p>Buying houses for cash. Helping revitalize the community.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Video Preloader
+        const preloader = document.getElementById('video-preloader');
+        const video = document.getElementById('preloader-video');
+
+        // Skip intro function
+        function skipIntro() {
+            preloader.classList.add('fade-out');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        }
+
+        // Auto-hide preloader after video ends
+        video.addEventListener('ended', skipIntro);
+
+        // Auto-hide after 5 seconds if video doesn't load
+        setTimeout(() => {
+            if (preloader.style.display !== 'none') {
+                skipIntro();
+            }
+        }, 5000);
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Form Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Thank you! We will contact you shortly with your free cash offer.');
+            
+            // Reset form
+            event.target.reset();
+            
+            // In a real application, you would send this data to a server
+            console.log('Form submitted:', data);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
